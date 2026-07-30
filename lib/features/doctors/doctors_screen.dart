@@ -27,51 +27,56 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
 
   final _doctors = [
     {
-      'name': 'Dr. Sarah Chen',
+      'name': 'Dr. Karthik Raj',
+      'image': 'assets/images/drkarthick.png',
       'specialty': 'Cardiology',
       'rating': 4.9,
       'reviews': 312,
-      'fee': 85,
+      'fee': 3500,
       'available': true,
       'exp': '12 yrs',
       'color': AppTheme.teal,
     },
     {
-      'name': 'Dr. Marcus Reid',
+      'name': 'Dr. Suresh Babu',
+      'image': 'assets/images/drsuresh.png',
       'specialty': 'Neurology',
       'rating': 4.8,
       'reviews': 218,
-      'fee': 110,
+      'fee': 1500,
       'available': true,
       'exp': '8 yrs',
       'color': AppTheme.violet,
     },
     {
-      'name': 'Dr. Priya Sharma',
+      'name': 'Dr. Priya Raman',
+      'image': 'assets/images/drpriya.png',
       'specialty': 'Dermatology',
       'rating': 4.7,
       'reviews': 175,
-      'fee': 65,
+      'fee': 1200,
       'available': false,
       'exp': '6 yrs',
       'color': AppTheme.rose,
     },
     {
-      'name': 'Dr. James Park',
+      'name': 'Dr. Anand Krishnan',
+      'image': 'assets/images/dranand.png',
       'specialty': 'Pediatrics',
       'rating': 4.9,
       'reviews': 405,
-      'fee': 75,
+      'fee': 3200,
       'available': true,
       'exp': '15 yrs',
       'color': AppTheme.warning,
     },
     {
-      'name': 'Dr. Elena Vasquez',
+      'name': 'Dr. Divya Shankar',
+      'image': 'assets/images/drdivya.png',
       'specialty': 'Orthopedics',
       'rating': 4.6,
       'reviews': 143,
-      'fee': 95,
+      'fee': 1600,
       'available': true,
       'exp': '10 yrs',
       'color': AppTheme.success,
@@ -249,6 +254,7 @@ class _DoctorCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = doctor['color'] as Color;
     final available = doctor['available'] as bool;
+    final imagePath = doctor['image'] as String?;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
@@ -277,7 +283,17 @@ class _DoctorCard extends StatelessWidget {
                     ),
                     borderRadius: BorderRadius.circular(18),
                   ),
-                  child: Icon(Icons.person, color: color, size: 34),
+                  child: imagePath != null
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(18),
+                          child: Image.asset(
+                            imagePath,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) =>
+                                Icon(Icons.person, color: color, size: 34),
+                          ),
+                        )
+                      : Icon(Icons.person, color: color, size: 34),
                 ),
                 if (available)
                   Positioned(
@@ -341,7 +357,7 @@ class _DoctorCard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text('\$${doctor['fee']}',
+                Text('₹${doctor['fee']}',
                     style: const TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 17,

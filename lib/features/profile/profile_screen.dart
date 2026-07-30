@@ -414,7 +414,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     _infoChip('Plan: PPO Gold'),
                     const SizedBox(width: 8),
-                    _infoChip('Deductible: \$500'),
+                    _infoChip('Deductible: \₹47,817.25 '),
                   ],
                 ),
               ],

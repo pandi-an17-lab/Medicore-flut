@@ -160,6 +160,8 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   Widget _buildDoctorProfile(Color color) {
+    final imagePath = widget.doctor['image'] as String?;
+
     return GlassCard(
       borderColor: color.withOpacity(0.2),
       child: Row(
@@ -172,7 +174,17 @@ class _BookingScreenState extends State<BookingScreen> {
                   colors: [color.withOpacity(0.4), color.withOpacity(0.1)]),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: Icon(Icons.person, color: color, size: 40),
+            child: imagePath != null
+                ? ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Image.asset(
+                      imagePath,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) =>
+                          Icon(Icons.person, color: color, size: 40),
+                    ),
+                  )
+                : Icon(Icons.person, color: color, size: 40),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -397,7 +409,7 @@ class _BookingScreenState extends State<BookingScreen> {
               const Text('Total Fee',
                   style: TextStyle(color: AppTheme.textMuted, fontSize: 12)),
               const SizedBox(height: 2),
-              Text('\$${widget.doctor['fee']}',
+              Text('\₹${widget.doctor['fee']}',
                   style: const TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 24,

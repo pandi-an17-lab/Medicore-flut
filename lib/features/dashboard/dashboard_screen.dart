@@ -111,7 +111,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                         FadeInLeft(
                           delay: const Duration(milliseconds: 100),
                           child: const Text(
-                            'Varun SM',
+                            'Pandeeswaran P',
                             style: TextStyle(
                               fontFamily: 'Outfit',
                               fontSize: 26,

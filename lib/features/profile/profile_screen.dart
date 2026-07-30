@@ -129,14 +129,14 @@ class ProfileScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  const Text('Varun SM',
+                  const Text('Pandeeswaran P',
                       style: TextStyle(
                           fontFamily: 'Outfit',
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
                           color: AppTheme.textPrimary)),
                   const SizedBox(height: 4),
-                  const Text('varunsm@gmail.com',
+                  const Text('pandeeswaran1704@gmail.com',
                       style:
                           TextStyle(color: AppTheme.textMuted, fontSize: 13)),
                   const SizedBox(height: 8),
@@ -155,13 +155,13 @@ class ProfileScreen extends StatelessWidget {
     final metrics = [
       {
         'label': 'Age',
-        'value': '23 yrs',
+        'value': '25 yrs',
         'icon': Icons.cake_outlined,
         'color': AppTheme.violet
       },
       {
         'label': 'Blood Type',
-        'value': 'O+',
+        'value': 'B+',
         'icon': Icons.opacity,
         'color': AppTheme.rose
       },
@@ -430,15 +430,15 @@ class ProfileScreen extends StatelessWidget {
         const SizedBox(height: 14),
         ...[
           {
-            'name': 'Lekha Varun',
+            'name': 'Lavanya Pandi',
             'rel': 'Spouse',
             'phone': '+91 8670004300',
             'color': AppTheme.rose
           },
           {
-            'name': 'Sathish',
+            'name': 'Periya Pandi',
             'rel': 'Father',
-            'phone': '+91 9876543210',
+            'phone': '+91 9788875645',
             'color': AppTheme.violet
           },
         ].map((c) => Padding(

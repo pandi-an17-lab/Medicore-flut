@@ -41,8 +41,8 @@ class ProfileScreen extends StatelessWidget {
                   delay: const Duration(milliseconds: 300),
                   child: GlassCard(
                     borderColor: AppTheme.error.withOpacity(0.3),
-                    onTap: () =>
-                        Navigator.pushReplacementNamed(context, '/login'),
+                    onTap: () => Navigator.pushNamedAndRemoveUntil(
+                        context, '/login', (route) => false),
                     child: const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -66,10 +66,22 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
+    final canGoHome = Navigator.canPop(context);
+
     return SliverAppBar(
       expandedHeight: 220,
       pinned: true,
       backgroundColor: AppTheme.bgDeep,
+      leading: canGoHome
+          ? MouseRegion(
+              cursor: SystemMouseCursors.click,
+              child: IconButton(
+                icon: const Icon(Icons.arrow_back_ios_new,
+                    color: AppTheme.textPrimary, size: 18),
+                onPressed: () => Navigator.pop(context),
+              ),
+            )
+          : null,
       flexibleSpace: FlexibleSpaceBar(
         background: Container(
           decoration: const BoxDecoration(

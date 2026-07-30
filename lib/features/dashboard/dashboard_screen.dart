@@ -4,8 +4,12 @@ import 'package:animate_do/animate_do.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import '../../core/theme/app_theme.dart';
+import '../ai_chat/ai_chat_screen.dart';
+import '../doctors/doctors_screen.dart';
 import '../profile/profile_screen.dart';
+import '../records/health_records_screen.dart';
 import '../../shared/widgets/common_widgets.dart';
+import '../emergency/emergency_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -657,6 +661,7 @@ class _DashboardScreenState extends State<DashboardScreen>
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.teal,
               foregroundColor: AppTheme.bgDeep,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             ),
             onPressed: () {
               Navigator.pop(ctx);
@@ -664,7 +669,10 @@ class _DashboardScreenState extends State<DashboardScreen>
                 const SnackBar(content: Text('Joining call...')),
               );
             },
-            child: const Text('Join Now'),
+            child: const Text(
+              'Join Now',
+              style: TextStyle(fontSize: 14),
+            ),
           ),
         ],
       ),
@@ -683,7 +691,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         'icon': Icons.emergency,
         'label': 'Emergency\nSOS',
         'color': AppTheme.error,
-        'route': ''
+        'route': '/emergency'
       },
       {
         'icon': Icons.chat_bubble_outline,
@@ -715,7 +723,41 @@ class _DashboardScreenState extends State<DashboardScreen>
                   child: GestureDetector(
                     onTap: () {
                       final route = a['route'] as String;
-                      if (route.isNotEmpty) Navigator.pushNamed(context, route);
+                      if (route == '/doctors') {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const DoctorsScreen(
+                              showBackButton: true,
+                            ),
+                          ),
+                        );
+                      } else if (route == '/ai') {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const AIChatScreen(
+                              showBackButton: true,
+                            ),
+                          ),
+                        );
+                      } else if (route == '/records') {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const HealthRecordsScreen(
+                              showBackButton: true,
+                            ),
+                          ),
+                        );
+                      } else if (route == '/emergency') {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const EmergencyScreen(),
+                          ),
+                        );
+                      }
                     },
                     child: Padding(
                       padding: const EdgeInsets.only(right: 10),

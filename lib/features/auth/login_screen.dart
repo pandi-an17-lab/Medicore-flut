@@ -49,7 +49,7 @@ class _LoginScreenState extends State<LoginScreen>
     await Future.delayed(const Duration(seconds: 2));
     if (mounted) {
       setState(() => _loading = false);
-      Navigator.pushReplacementNamed(context, '/home');
+      Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
     }
   }
 

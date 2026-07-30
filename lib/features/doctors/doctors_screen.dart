@@ -5,7 +5,9 @@ import '../../shared/widgets/common_widgets.dart';
 import '../booking/booking_screen.dart';
 
 class DoctorsScreen extends StatefulWidget {
-  const DoctorsScreen({super.key});
+  final bool showBackButton;
+
+  const DoctorsScreen({super.key, this.showBackButton = false});
   @override
   State<DoctorsScreen> createState() => _DoctorsScreenState();
 }
@@ -113,6 +115,17 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
       child: Row(
         children: [
+          if (widget.showBackButton) ...[
+            MouseRegion(
+              cursor: SystemMouseCursors.click,
+              child: GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: const Icon(Icons.arrow_back_ios_new,
+                    color: AppTheme.textPrimary, size: 18),
+              ),
+            ),
+            const SizedBox(width: 12),
+          ],
           FadeInLeft(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -187,6 +200,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                 onTap: () => setState(() => _selectedSpec = spec),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
+                  alignment: Alignment.center,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   decoration: BoxDecoration(
@@ -199,6 +213,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                   ),
                   child: Text(
                     spec,
+                    textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,

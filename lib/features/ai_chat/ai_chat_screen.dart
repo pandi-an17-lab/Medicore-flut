@@ -4,7 +4,9 @@ import '../../core/theme/app_theme.dart';
 import '../../shared/widgets/common_widgets.dart';
 
 class AIChatScreen extends StatefulWidget {
-  const AIChatScreen({super.key});
+  final bool showBackButton;
+
+  const AIChatScreen({super.key, this.showBackButton = false});
   @override
   State<AIChatScreen> createState() => _AIChatScreenState();
 }
@@ -111,6 +113,17 @@ class _AIChatScreenState extends State<AIChatScreen> {
         ),
         child: Row(
           children: [
+            if (widget.showBackButton) ...[
+              MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: const Icon(Icons.arrow_back_ios_new,
+                      color: AppTheme.textPrimary, size: 18),
+                ),
+              ),
+              const SizedBox(width: 12),
+            ],
             Container(
               width: 46,
               height: 46,
